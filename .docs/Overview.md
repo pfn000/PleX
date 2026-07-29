@@ -11,8 +11,13 @@ PlexCode documentation now uses the root `/.docs` folder as the official website
 
 ## Core sections
 
-- [Orign](./Orign.md)
-- [Getting Started](./Getting-Started.md)
-- [GitHub Linguist Guide](./GitHub-Linguist-Guide.md)
-- [Security](./Security.md)
-- [Legal](./Legal.md)
+- [Origin](./Origin.md)
+- [Getting Started](./getting-started.md)
+- [Why PleX](./Why-PleX.md)
+- [PlexCode Spec](./PLEXCODE-SPEC.md)
+- [MF Format](./MF-FORMAT.md)
+- [Player Spec](./PLAYER-SPEC.md)
+- [Bridge Architecture](./BRIDGE-ARCHITECTURE.md)
+- [Build Plan](./BUILD-PLAN.md)
+- [Nude](./Nude.md)
+- [News & Updates](#news)

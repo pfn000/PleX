@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>"PLEX" — DOCUMENTATION</title>
-<meta name="description" content="PleX — a direct-intent programming language built by NCOM Systems. Documentation." />
+<meta name="description" content="PleX — a direct-intent programming language built by NCOM Systems. Documentation and news." />
 <style>
   :root{
     --black:#0a0a0a;
@@ -164,6 +164,15 @@
     border-left-color:var(--caution);
     font-weight:600;
   }
+  .navlink .nd{
+    display:block;
+    font-size:10px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--caution-dim);
+    margin-top:2px;
+  }
+  .navlink:hover .nd{ color:var(--caution); }
 
   .sidebar-foot{
     font-family:var(--mono);
@@ -298,6 +307,21 @@
   }
   .content td{ color:#d8d6cf; }
   .content strong{ color:var(--white); }
+  .content img{
+    max-width:100%;
+    height:auto;
+    display:block;
+    margin:6px 0 22px;
+    border:1px solid var(--line);
+  }
+  .newscard .cardimg{
+    width:100%;
+    max-height:220px;
+    object-fit:cover;
+    display:block;
+    margin:-4px 0 14px;
+    border:1px solid var(--line);
+  }
 
   .label-strip{
     font-family:var(--mono);
@@ -316,8 +340,82 @@
     color:var(--white-dim);
     font-size:13px;
     padding:40px 0;
+    line-height:1.8;
   }
   .state.err{ color:var(--caution); }
+
+  /* ---------- news ---------- */
+  .newscard{
+    display:block;
+    border:1px solid var(--line);
+    border-left:3px solid var(--caution);
+    background:var(--black-2);
+    padding:18px 20px;
+    margin:0 0 18px;
+    text-decoration:none;
+    transition:border-color .12s;
+  }
+  .newscard:hover{ border-color:var(--white-dim); }
+  .newscard h2{
+    margin:8px 0 10px;
+    padding:0;
+    border:none;
+    font-size:19px;
+  }
+  .newscard p{
+    margin:0;
+    color:var(--white-dim);
+    font-size:14px;
+    line-height:1.6;
+  }
+  .newscard .more{
+    display:inline-block;
+    margin-top:12px;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--caution);
+  }
+  .newsdate{
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--caution);
+  }
+  .postbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:26px;
+  }
+  .postbar a{
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--white-dim);
+    text-decoration:none;
+  }
+  .postbar a:hover{ color:var(--caution); }
+
+  /* ---------- comments ---------- */
+  #comments{
+    margin-top:44px;
+    border-top:1px solid var(--line-dim);
+    padding-top:8px;
+  }
+  #comments h2{ border:none; padding-left:0; }
+  #comments .note{
+    color:var(--white-dim);
+    font-size:13.5px;
+    font-family:var(--mono);
+    margin-bottom:22px;
+  }
+  #giscus-box{ min-height:120px; }
 
   footer{
     border-top:1px solid var(--line);
@@ -364,21 +462,34 @@
       <li class="state">loading index&hellip;</li>
     </ul>
 
+    <p class="sidebar-label">news</p>
+    <ul class="navlist" id="newslist">
+      <li class="state">loading news&hellip;</li>
+    </ul>
+
+    <p class="sidebar-label">contact</p>
+    <ul class="navlist">
+      <li><a class="navlink" href="https://github.com/pfn000/PleX/discussions" target="_blank" rel="noopener">message me &#x2197;</a></li>
+      <li><a class="navlink" href="mailto:SaidieQN@ncomsystems.co">email &#x2197;</a></li>
+    </ul>
+
     <p class="sidebar-label">repo</p>
     <ul class="navlist">
       <li><a class="navlink" href="https://github.com/pfn000/PleX" target="_blank" rel="noopener">source &#x2197;</a></li>
       <li><a class="navlink" href="https://github.com/pfn000/PleX/issues" target="_blank" rel="noopener">issues &#x2197;</a></li>
+      <li><a class="navlink" href="https://github.com/pfn000/PleX/discussions" target="_blank" rel="noopener">discussions &#x2197;</a></li>
       <li><a class="navlink" href="https://liberapay.com/SaidieQN" target="_blank" rel="noopener">support this &#x2197;</a></li>
     </ul>
 
     <div class="sidebar-foot">
       Maintained solo by <a href="https://github.com/pfn000" target="_blank" rel="noopener">@pfn000</a>.<br/>
+      News posts come only from this repo &mdash; if it's here, it's official.<br/><br/>
       This repo went through a corruption incident in 2026. If a page 404s, it's mid-rebuild &mdash; see "Origin."
     </div>
   </nav>
 
   <main>
-    <input type="text" id="search" placeholder='search sections&hellip;  "' aria-label="Search documentation sections" />
+    <input type="text" id="search" placeholder='search sections &amp; news&hellip;  "' aria-label="Search documentation sections and news" />
     <div class="content" id="content">
       <div class="state">fetching documentation from github&hellip;</div>
     </div>
@@ -386,8 +497,8 @@
 </div>
 
 <footer>
-  <span>&copy; 2026 NCOM SYSTEMS &mdash; ALL RIGHTS RESERVED</span>
-  <span>"PLEX" IS NOT THE 1970S ERICSSON PLEX LANGUAGE</span>
+  <span>"PLEX" &mdash; NCOM SYSTEMS</span>
+  <span><a href="#news">NEWS</a> &middot; <a href="https://github.com/pfn000/PleX" target="_blank" rel="noopener">GITHUB &#x2197;</a></span>
 </footer>
 
 <script>
@@ -398,22 +509,61 @@
   const BRANCH = "main";
   const DOCS_PATH = ".docs";
   const API_BASE = `https://api.github.com/repos/${REPO}/contents/${DOCS_PATH}?ref=${BRANCH}`;
+  const NEWS_API_BASE = `https://api.github.com/repos/${REPO}/contents/${DOCS_PATH}/news?ref=${BRANCH}`;
   const RAW_BASE = `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${DOCS_PATH}`;
+  const DISCUSSIONS_URL = `https://github.com/${REPO}/discussions`;
+
+  // ════════════════════════════════════════════════════════════════════
+  //  ONE-TIME COMMENTS SETUP (2 minutes):
+  //  Everything is pre-filled EXCEPT categoryId. Get it free at
+  //  https://giscus.app after (1) enabling Discussions on the repo and
+  //  (2) installing the giscus app. Full steps: SETUP-PAGES-NEWS.md.
+  // ════════════════════════════════════════════════════════════════════
+  const GISCUS = {
+    repo: "pfn000/PleX",
+    repoId: "R_kgDORbVoNg",
+    category: "Announcements",
+    categoryId: "PASTE_CATEGORY_ID_HERE",   // <-- paste from giscus.app, then push
+    theme: "transparent_dark"
+  };
 
   // Files we never want surfaced as their own sidebar entries.
   const EXCLUDE = new Set(["docs.plex.html", "index.html"]);
   // Order priority — lower sorts first. Anything unlisted falls back to alphabetical.
-  const PRIORITY = { "index.md": 0, "getting-started.md": 1, "overview.md": 2, "origin.md": 3 };
-  // Fallback list used only if the GitHub contents API is unreachable or rate-limited
-  // (anonymous requests share a 60/hr limit per IP — a popular page can hit that).
+  // Ordered to match the current, canonical doc set (per @pfn000, 2026-07-29).
+  const PRIORITY = {
+    "index.md": 0,
+    "getting-started.md": 1,
+    "overview.md": 2,
+    "why-plex.md": 3,
+    "plexcode-spec.md": 4,
+    "mf-format.md": 5,
+    "player-spec.md": 6,
+    "bridge-architecture.md": 7,
+    "build-plan.md": 8,
+    "origin.md": 9
+  };
+  // Fallback list used only if both the deployed manifest and the GitHub
+  // contents API are unreachable (anonymous API shares 60/hr per IP).
   // Keep this in sync with what actually lives in /.docs.
   const FALLBACK_FILES = ["index.md", "getting-started.md", "Overview.md", "Origin.md", "README.md"];
+  // Same idea for news — used only if manifest + API both fail.
+  const FALLBACK_NEWS = [
+    "2026-07-29-news-and-comments-are-live.md",
+    "2026-07-16-nude-sdk-joins-plex.md",
+    "2026-07-08-the-future-of-ads-shouldnt-interrupt-us.md"
+  ];
+  // Sidebar shows at most this many news entries.
+  const NEWS_SIDEBAR_COUNT = 8;
 
   const navlistEl = document.getElementById("navlist");
+  const newslistEl = document.getElementById("newslist");
   const contentEl = document.getElementById("content");
   const searchEl = document.getElementById("search");
 
-  let sections = []; // { name, label, path }
+  let sections = [];  // { name, label, path, slug }
+  let newsFiles = []; // raw filenames in .docs/news, newest first
+  const newsContentCache = new Map(); // filename -> markdown text
 
   function labelFromFilename(filename){
     if(filename.toLowerCase() === "index.md") return "Home";
@@ -423,16 +573,81 @@
       .replace(/\b\w/g, c => c.toUpperCase());
   }
 
+  function humanize(s){
+    return s.replace(/[-_]+/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+  }
+
   function escapeHtml(s){
     return s.replace(/[&<>"']/g, c => ({
       "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"
     }[c]));
   }
 
+  // ---------- news helpers ----------
+
+  // Post filenames look like: 2026-07-29-some-slug.md
+  // The date prefix drives ordering; the rest becomes the default title.
+  function newsMeta(name){
+    const base = name.replace(/\.md$/i, "");
+    const m = name.match(/^(\d{4})-(\d{2})-(\d{2})-(.+)\.md$/i);
+    if(m){
+      const d = new Date(`${m[1]}-${m[2]}-${m[3]}T00:00:00`);
+      const dateStr = isNaN(d) ? "" : d.toLocaleDateString("en-US", { year:"numeric", month:"long", day:"numeric" });
+      return { name, base, dateStr, slugTitle: humanize(m[4]) };
+    }
+    return { name, base, dateStr: "", slugTitle: humanize(base) };
+  }
+
+  function extractTitle(md, fallback){
+    const t = md.match(/^#\s+(.+)$/m);
+    return t ? t[1].replace(/[*_`]/g, "").trim() : fallback;
+  }
+
+  function extractExcerpt(md, maxLen){
+    maxLen = maxLen || 220;
+    const line = md.split("\n")
+      .map(l => l.trim())
+      .filter(l => l
+        && !/^#{1,6}\s/.test(l)
+        && !/^```/.test(l)
+        && !/^>\s?/.test(l)
+        && !/^\|/.test(l)
+        && !/^!\[/.test(l)
+        && !/^[-*]\s/.test(l)
+        && !/^\d+\.\s/.test(l)
+        && !/^---+$/.test(l)
+      )[0] || "";
+    const plain = line
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1")
+      .replace(/[*_`]/g, "");
+    return plain.length > maxLen ? plain.slice(0, maxLen - 1).trimEnd() + "…" : plain;
+  }
+
+  // First image in a post, if any — used as the card thumbnail.
+  function extractFirstImage(md){
+    const m = md.match(/!\[[^\]]*\]\(([^)\s]+)[^)]*\)/);
+    return m ? m[1] : null;
+  }
+
+  function resolveAsset(src, basePath){
+    if(/^https?:\/\//.test(src) || src.charAt(0) === "/") return src;
+    return (basePath || "") + src.replace(/^\.\//, "");
+  }
+
+  async function fetchNewsMd(name){
+    if(newsContentCache.has(name)) return newsContentCache.get(name);
+    const res = await fetch(`${RAW_BASE}/news/${encodeURIComponent(name)}`, { cache: "no-store" });
+    if(!res.ok) throw new Error(`HTTP ${res.status}`);
+    const md = await res.text();
+    newsContentCache.set(name, md);
+    return md;
+  }
+
   // Minimal, dependency-free markdown renderer.
   // Covers: headings, bold/italic, inline code, fenced code blocks,
-  // links, lists, blockquotes, hr, tables, paragraphs.
-  function renderMarkdown(md){
+  // images, links, lists, blockquotes, hr, tables, paragraphs.
+  // basePath prefixes relative image srcs (news posts pass "news/").
+  function renderMarkdown(md, basePath){
     const lines = md.replace(/\r\n/g, "\n").split("\n");
     let html = "";
     let i = 0;
@@ -449,12 +664,18 @@
 
     function inline(text){
       text = escapeHtml(text);
+      text = text.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g, (m, alt, src) =>
+        `<img src="${resolveAsset(src, basePath)}" alt="${alt}" loading="lazy"/>`
+      );
       text = text.replace(/`([^`]+)`/g, (m,c) => `<code>${c}</code>`);
       text = text.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
       text = text.replace(/(?<!\*)\*([^*]+)\*(?!\*)/g, "<em>$1</em>");
       text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, t, href) => {
         let resolvedHref = href;
-        if(!/^https?:\/\//.test(href) && href.endsWith(".md")){
+        if(/^#/.test(href)){
+          resolvedHref = href; // in-site route (e.g. #news) — leave alone
+        }
+        else if(!/^https?:\/\//.test(href) && href.endsWith(".md")){
           resolvedHref = "#" + href.replace(/^\.?\//, "").replace(/\.md$/i, "");
         }
         const external = /^https?:\/\//.test(href);
@@ -557,29 +778,40 @@
     return html;
   }
 
-  function setActive(slug){
-    document.querySelectorAll(".navlink[data-slug]").forEach(a => {
+  // ---------- active-state management ----------
+
+  function setActiveSection(slug){
+    document.querySelectorAll("#navlist .navlink[data-slug]").forEach(a => {
       a.classList.toggle("active", a.dataset.slug === slug);
     });
+    document.querySelectorAll("#newslist .navlink").forEach(a => a.classList.remove("active"));
   }
 
-  async function loadSection(path, slug, pushHash){
+  function setActiveNews(base){
+    document.querySelectorAll("#newslist .navlink[data-newsslug]").forEach(a => {
+      a.classList.toggle("active", a.dataset.newsslug === base);
+    });
+    document.querySelectorAll("#navlist .navlink").forEach(a => a.classList.remove("active"));
+  }
+
+  // ---------- docs sections ----------
+
+  async function loadSection(path, slug){
     contentEl.innerHTML = `<div class="state">loading "${escapeHtml(slug)}"&hellip;</div>`;
     try{
-      const res = await fetch(`${RAW_BASE}/${path}`, { cache: "no-store" });
+      const res = await fetch(`${RAW_BASE}/${encodeURIComponent(path)}`, { cache: "no-store" });
       if(!res.ok) throw new Error(`HTTP ${res.status}`);
       const md = await res.text();
       contentEl.innerHTML = `<div class="label-strip">${escapeHtml(slug)}</div>` + renderMarkdown(md);
-      setActive(slug);
-      if(pushHash !== false) location.hash = slug;
+      setActiveSection(slug);
+      document.title = '"PLEX" — DOCUMENTATION';
       window.scrollTo({top:0, behavior:"instant"});
 
-      // intercept internal links
+      // intercept internal links (both "#slug" section links and in-site routes like "#news")
       contentEl.querySelectorAll("a.internal-link").forEach(a => {
         a.addEventListener("click", (e) => {
           e.preventDefault();
-          const target = a.getAttribute("href").replace(/^#/, "");
-          navigateBySlug(target);
+          location.hash = a.getAttribute("href"); // route() handles the rest
         });
       });
     }catch(err){
@@ -604,57 +836,251 @@
       a.dataset.slug = s.slug;
       a.textContent = s.label;
       a.href = "#" + s.slug;
-      a.addEventListener("click", (e) => {
-        e.preventDefault();
-        loadSection(s.path, s.slug);
-      });
       li.appendChild(a);
       navlistEl.appendChild(li);
     });
   }
 
-  searchEl.addEventListener("input", () => {
-    const q = searchEl.value.trim().toLowerCase();
-    document.querySelectorAll("#navlist li").forEach((li, idx) => {
-      const s = sections[idx];
-      if(!s) return;
-      li.style.display = s.label.toLowerCase().includes(q) ? "" : "none";
-    });
-  });
+  // ---------- news views ----------
 
-  async function init(){
-    try{
-      const res = await fetch(API_BASE, { headers: { "Accept": "application/vnd.github+json" } });
-      if(!res.ok) throw new Error(`GitHub API responded ${res.status}`);
-      const files = await res.json();
-
-      sections = buildSections(
-        files
-          .filter(f => f.type === "file" && /\.md$/i.test(f.name) && !EXCLUDE.has(f.name.toLowerCase()))
-          .map(f => f.name)
-      );
-    }catch(err){
-      // Anonymous GitHub API rate limit (60/hr/IP) or transient failure — degrade
-      // gracefully to a known file list instead of breaking the whole site.
-      console.warn("Docs index API failed, using fallback file list:", err.message);
-      sections = buildSections(FALLBACK_FILES);
+  function buildNewsNav(){
+    newslistEl.innerHTML = "";
+    if(newsFiles.length === 0){
+      newslistEl.innerHTML = `<li class="state" style="padding:6px 0">no posts yet</li>`;
+      return;
     }
+    newsFiles.slice(0, NEWS_SIDEBAR_COUNT).forEach(name => {
+      const meta = newsMeta(name);
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.className = "navlink";
+      a.dataset.newsslug = meta.base;
+      a.href = "#news/" + meta.base;
+      a.innerHTML = `${escapeHtml(meta.slugTitle)}${meta.dateStr ? `<span class="nd">${escapeHtml(meta.dateStr)}</span>` : ""}`;
+      li.appendChild(a);
+      newslistEl.appendChild(li);
+    });
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.className = "navlink";
+    a.href = "#news";
+    a.style.color = "var(--caution)";
+    a.textContent = "all news \u2193";
+    li.appendChild(a);
+    newslistEl.appendChild(li);
+  }
 
-    if(sections.length === 0){
-      navlistEl.innerHTML = `<li class="state err">no markdown files found in /${DOCS_PATH}</li>`;
-      contentEl.innerHTML = `<div class="state err">documentation index came back empty.</div>`;
+  async function renderNewsIndex(){
+    setActiveNews(null);
+    contentEl.innerHTML = `<div class="state">loading news&hellip;</div>`;
+
+    const items = await Promise.all(newsFiles.map(async name => {
+      const meta = newsMeta(name);
+      try{
+        const md = await fetchNewsMd(name);
+        return Object.assign({}, meta, {
+          title: extractTitle(md, meta.slugTitle),
+          excerpt: extractExcerpt(md),
+          img: extractFirstImage(md)
+        });
+      }catch(err){
+        return Object.assign({}, meta, { title: meta.slugTitle, excerpt: "(preview unavailable)", img: null });
+      }
+    }));
+
+    let html = `<div class="label-strip">news</div>
+      <h1>News &amp; Updates</h1>
+      <p>Official announcements from <strong>NCOM Systems</strong> — posted straight from the terminal, one markdown file at a time. Only <a href="https://github.com/pfn000" target="_blank" rel="noopener">@pfn000</a> can publish here, but <strong>comments are open to everyone</strong> under each post (GitHub sign-in).</p>
+      <hr/>`;
+
+    if(items.length === 0){
+      html += `<div class="state">no posts yet — check back soon.</div>`;
+    }else{
+      items.forEach(it => {
+        html += `
+        <a class="newscard" href="#news/${encodeURIComponent(it.base)}">
+          ${it.img ? `<img class="cardimg" src="${resolveAsset(it.img, "news/")}" alt="" loading="lazy"/>` : ""}
+          <span class="newsdate">${escapeHtml(it.dateStr || "undated")}</span>
+          <h2>${escapeHtml(it.title)}</h2>
+          <p>${escapeHtml(it.excerpt)}</p>
+          <span class="more">read &amp; comment &#x2192;</span>
+        </a>`;
+      });
+    }
+    contentEl.innerHTML = html;
+    document.title = '"PLEX" — NEWS';
+    window.scrollTo({top:0, behavior:"instant"});
+  }
+
+  async function renderNewsPost(base){
+    base = decodeURIComponent(base);
+    const meta = newsMeta(base + ".md");
+    contentEl.innerHTML = `<div class="state">loading "${escapeHtml(base)}"&hellip;</div>`;
+    try{
+      const md = await fetchNewsMd(meta.name);
+      contentEl.innerHTML = `
+        <div class="postbar">
+          <a href="#news">&#x2190; all news</a>
+          <a href="${DISCUSSIONS_URL}" target="_blank" rel="noopener">message @pfn000 &#x2197;</a>
+        </div>
+        <div class="label-strip">${escapeHtml(meta.dateStr || "news")}</div>
+        ${renderMarkdown(md, "news/")}
+        <div id="comments">
+          <h2>Comments</h2>
+          <p class="note">sign in with github to comment — threads live in this repo's <a href="${DISCUSSIONS_URL}" target="_blank" rel="noopener">discussions &#x2197;</a></p>
+          <div id="giscus-box"></div>
+        </div>`;
+      setActiveNews(base);
+      document.title = `"PLEX" — ${extractTitle(md, meta.slugTitle).toUpperCase()}`;
+      window.scrollTo({top:0, behavior:"instant"});
+
+      // in-post markdown links
+      contentEl.querySelectorAll("a.internal-link").forEach(a => {
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          location.hash = a.getAttribute("href");
+        });
+      });
+
+      mountComments("news/" + base);
+    }catch(err){
+      contentEl.innerHTML = `<div class="state err">could not load post "${escapeHtml(base)}" &mdash; ${escapeHtml(err.message)}.<br/><br/><a href="#news">&#x2190; back to all news</a></div>`;
+    }
+  }
+
+  // ---------- comments (giscus, backed by GitHub Discussions) ----------
+
+  function mountComments(term){
+    const box = document.getElementById("giscus-box");
+    if(!box) return;
+
+    if(GISCUS.categoryId.indexOf("PASTE_") === 0){
+      box.innerHTML = `<div class="state">comments aren't wired up yet — the site owner has one 2-minute setup step left.<br/><br/>meanwhile: <a href="${DISCUSSIONS_URL}" target="_blank" rel="noopener">start or read this thread on github discussions &#x2197;</a></div>`;
       return;
     }
 
-    buildNav();
+    // Inject a fresh giscus client configured for THIS post's thread.
+    const s = document.createElement("script");
+    s.src = "https://giscus.app/client.js";
+    s.async = true;
+    s.crossOrigin = "anonymous";
+    const attrs = {
+      "data-repo": GISCUS.repo,
+      "data-repo-id": GISCUS.repoId,
+      "data-category": GISCUS.category,
+      "data-category-id": GISCUS.categoryId,
+      "data-mapping": "specific",
+      "data-term": term,
+      "data-strict": "0",
+      "data-reactions-enabled": "1",
+      "data-emit-metadata": "0",
+      "data-input-position": "top",
+      "data-theme": GISCUS.theme,
+      "data-lang": "en",
+      "data-loading": "lazy"
+    };
+    for(const k in attrs) s.setAttribute(k, attrs[k]);
+    box.appendChild(s);
+  }
 
-    const requested = location.hash.replace(/^#/, "");
-    const initial = sections.find(s => s.slug === requested) || sections[0];
-    loadSection(initial.path, initial.slug, false);
+  // ---------- routing ----------
+  //  #home-ish slugs  -> docs sections
+  //  #news            -> news index
+  //  #news/<base>     -> single post + comments
+
+  function route(hash){
+    const h = (hash || "").replace(/^#\/?/, "");
+    if(!h){
+      if(sections[0]) loadSection(sections[0].path, sections[0].slug);
+      return;
+    }
+    if(h === "news"){ renderNewsIndex(); return; }
+    if(h.indexOf("news/") === 0){ renderNewsPost(h.slice(5)); return; }
+    navigateBySlug(h);
+  }
+
+  window.addEventListener("hashchange", () => route(location.hash));
+
+  // ---------- search (sections + news sidebar) ----------
+
+  searchEl.addEventListener("input", () => {
+    const q = searchEl.value.trim().toLowerCase();
+    document.querySelectorAll("#navlist li, #newslist li").forEach(li => {
+      li.style.display = (!q || li.textContent.toLowerCase().includes(q)) ? "" : "none";
+    });
+  });
+
+  // ---------- discovery: manifest first, API second, hardcoded last ----------
+
+  async function fetchManifest(){
+    // The Pages workflow generates manifest.json at deploy time, so the
+    // live site never depends on rate-limited API calls.
+    try{
+      const res = await fetch("manifest.json", { cache: "no-store" });
+      if(!res.ok) throw new Error(`HTTP ${res.status}`);
+      const j = await res.json();
+      if(j && Array.isArray(j.sections) && Array.isArray(j.news)) return j;
+    }catch(err){
+      console.info("no deployed manifest.json, falling back to GitHub API:", err.message);
+    }
+    return null;
+  }
+
+  async function init(){
+    const manifest = await fetchManifest();
+
+    // --- docs sections ---
+    let sectionNames = null;
+    if(manifest && manifest.sections.length){
+      sectionNames = manifest.sections.filter(n => !EXCLUDE.has(n.toLowerCase()));
+    }
+    if(!sectionNames){
+      try{
+        const res = await fetch(API_BASE, { headers: { "Accept": "application/vnd.github+json" } });
+        if(!res.ok) throw new Error(`GitHub API responded ${res.status}`);
+        const files = await res.json();
+        sectionNames = files
+          .filter(f => f.type === "file" && /\.md$/i.test(f.name) && !EXCLUDE.has(f.name.toLowerCase()))
+          .map(f => f.name);
+      }catch(err){
+        console.warn("docs index API failed, using fallback file list:", err.message);
+        sectionNames = FALLBACK_FILES;
+      }
+    }
+    sections = buildSections(sectionNames);
+
+    if(sections.length === 0){
+      navlistEl.innerHTML = `<li class="state err">no markdown files found in /${DOCS_PATH}</li>`;
+    }else{
+      buildNav();
+    }
+
+    // --- news ---
+    if(manifest){
+      newsFiles = manifest.news;
+    }else{
+      try{
+        const res = await fetch(NEWS_API_BASE, { headers: { "Accept": "application/vnd.github+json" } });
+        if(!res.ok) throw new Error(`GitHub API responded ${res.status}`);
+        const files = await res.json();
+        newsFiles = files
+          .filter(f => f.type === "file" && /\.md$/i.test(f.name) && !/^(readme|index)\.md$/i.test(f.name))
+          .map(f => f.name)
+          .sort()
+          .reverse();
+      }catch(err){
+        console.warn("news index API failed, using fallback list:", err.message);
+        newsFiles = FALLBACK_NEWS;
+      }
+    }
+    buildNewsNav();
+
+    route(location.hash);
   }
 
   function buildSections(filenames){
     return filenames
+      .filter(name => /\.md$/i.test(name))
       .map(name => ({
         name,
         label: labelFromFilename(name),
@@ -668,11 +1094,6 @@
         return a.label.localeCompare(b.label);
       });
   }
-
-  window.addEventListener("hashchange", () => {
-    const slug = location.hash.replace(/^#/, "");
-    if(slug) navigateBySlug(slug);
-  });
 
   init();
 })();

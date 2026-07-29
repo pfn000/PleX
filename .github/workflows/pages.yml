@@ -1,0 +1,55 @@
+name: Deploy docs site to GitHub Pages
+
+# WHY THIS WORKFLOW EXISTS:
+# The docs live in /.docs — a hidden (dot-prefixed) folder. GitHub's classic
+# "deploy from branch" Pages option can only serve / (root) or /docs, never a
+# dot-folder, so Pages could never see this content and froze on an old deploy.
+# This workflow publishes /.docs directly as the Pages artifact, and generates
+# manifest.json so the site can list sections + news without rate-limited API
+# calls.
+#
+# REQUIRED (one time): repo Settings → Pages → "Build and deployment" →
+# Source: **GitHub Actions**. Full guide: SETUP-PAGES-NEWS.md
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - ".docs/**"
+      - "tools/build-manifest.sh"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch: # lets you redeploy from the Actions tab without a commit
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build site manifest (sections + news index)
+        run: bash tools/build-manifest.sh .docs
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload /.docs as the Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ".docs"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

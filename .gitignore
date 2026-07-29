@@ -1,0 +1,3 @@
+# Generated automatically at deploy time by tools/build-manifest.sh
+# (regenerated on every push by .github/workflows/pages.yml — do not commit)
+.docs/manifest.json
