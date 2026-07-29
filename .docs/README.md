@@ -2,7 +2,7 @@
 
 This folder is the official docs source for the PlexCode website.
 
->[NOTE] Hi so this Docs folder is a bit scrambled so I will be working on making a working docs page, plus I will posting updates on my site and on here.
+> Hi so this Docs folder is a bit scrambled so I will be working on making a working docs page, plus I will posting updates on my site and on here.
 ## Contents
 
 - `Docs.PleX.html` — the docs shell / skin
