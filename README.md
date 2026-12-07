@@ -13,8 +13,7 @@
 <details>
 <summary><strong>2026</strong></summary>
 
-> [!TIP] 
-> **2026 AI Chaos** | There was a period where during development AI had screwed up this Repo so a portion of 2026 was recovery and repairs
+> [!TIP] **2026 AI Chaos** - There was a period where during development AI had screwed up this Repo so a portion of 2026 was recovery and repairs
 > this was a **VERY** frustrating period, but repairs are still being worked on, so be mindful of careful updates/repairs/changes are in progress [**Authored Change** 12.7.26 Saidie]
 
 `This Repo is in the process of recovery and development. some of the Table of Contents might be missing or broken. I had dealt with Repo Corruption and AI screwed me over.`
