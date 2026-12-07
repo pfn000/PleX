@@ -1,17 +1,27 @@
 ![PleX Code Banner](https://github.com/pfn000/PleX/raw/main/Assets/Images/PleXcode%20Banner.PNG)
 
 
-# Notice History 
-## 2027 
-> **2027 PleX Kernel & Runtime** [`Coming Soon..`] | Development of working kernel that is supported on Windows and Unix OS's. For beginning development of OS and product. [**Authored Written** 12.7.26 Saidie]   
+# Notice History
 
-## 2026 
+<details>
+<summary><strong>2027</strong></summary>
+
+> **2027 PleX Kernel & Runtime** [`Coming Soon..`] | Development of working kernel that is supported on Windows and Unix OS's. For beginning development of OS and product. [**Authored Written** 12.7.26 Saidie]
+
+</details>
+
+<details>
+<summary><strong>2026</strong></summary>
+
 > **2026 AI Chaos** | There was a period where during development AI had screwed up this Repo so a portion of 2026 was recovery and repairs
-> this was a **VERY** frustrating period, but repairs are still being worked on, so be mindful of careful updates/repairs/changes are in progress [**Authored Change** 12.7.26 Saidie] 
+> this was a **VERY** frustrating period, but repairs are still being worked on, so be mindful of careful updates/repairs/changes are in progress [**Authored Change** 12.7.26 Saidie]
+
 `This Repo is in the process of recovery and development. some of the Table of Contents might be missing or broken. I had dealt with Repo Corruption and AI screwed me over.`
+
 ![Very Angy Dev](https://github.com/pfn000/PleX/blob/main/10794BDE-FD1C-4300-BF01-562924EB1129.png)
 
-
+</details>   
+---
 > If you want to help sponsor this project and what to help feel free reatch out
 
 <noscript><a href="https://liberapay.com/SaidieQN/donate"><img alt="Donate using Liberapay" src="https://liberapay.com/assets/widgets/donate.svg"></a></noscript>
