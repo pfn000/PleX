@@ -7,7 +7,7 @@
 <summary><strong>2027</strong></summary>
 
 > **2027 PleX Kernel & Runtime** [`Coming Soon..`] | Development of working kernel that is supported on Windows and Unix OS's. For beginning development of OS and product. [**Authored Written** 12.7.26 Saidie]
-
+![Thumbs Up](https://github.com/pfn000/PleX/blob/main/Assets/Images/Cat%20thumb%20up%20trans%20fixed.png)
 </details>
 
 <details>
