@@ -3,7 +3,7 @@
 
 # Notice History 
 ## 2027 
-> **2027 PleX Kernel & Runtime** [`Coming Soon..`] | Development of working kernel that is supported on Windows and Unix OS's. For beginning development of OS and product.    
+> **2027 PleX Kernel & Runtime** [`Coming Soon..`] | Development of working kernel that is supported on Windows and Unix OS's. For beginning development of OS and product. [**Authored Written** 12.7.26 Saidie]   
 
 ## 2026 
 > **2026 AI Chaos** | There was a period where during development AI had screwed up this Repo so a portion of 2026 was recovery and repairs
